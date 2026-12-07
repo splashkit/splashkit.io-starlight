@@ -69,7 +69,7 @@ export default defineConfig({
         {
           label: "API Documentation",
           items: [
-            { autogenerate: { directory: "api", collapsed: false } }
+            { autogenerate: { directory: "api" } }
           ]
         },
         {
@@ -78,6 +78,7 @@ export default defineConfig({
             { label: "Overview", link: "guides/" },
             { 
               label: "Getting Started",
+              collapsed: true,
               items: [
                 { label: "Drawing with Procedures", link: "guides/graphics/drawing-using-procedures" },
                 { label: "Understanding Double Buffering", link: "guides/graphics/double-buffering" },
@@ -91,12 +92,29 @@ export default defineConfig({
                 { label: "SplashKit Colors", link: "guides/color/splashkit-colors" },
               ],
             },
-            { label: "Raspberry GPIO", items: [{autogenerate: { directory: "guides/raspberry-gpio" } }] },
-            { label: "Physics", items: [{ autogenerate: { directory: "guides/physics" } }] },
-            { label: "Interface", items: [{ autogenerate: { directory: "guides/interface" } }]},
-            { label: "Networking", items: [{ autogenerate: { directory: "guides/networking" } }] },
+            { 
+              label: "Raspberry GPIO", 
+              collapsed: true,
+              items: [{autogenerate: { directory: "guides/raspberry-gpio" } }] 
+            },
+            {
+              label: "Physics",
+              collapsed: true,
+              items: [{ autogenerate: { directory: "guides/physics" } }] 
+            },
+            { 
+              label: "Interface",
+              collapsed: true,
+              items: [{ autogenerate: { directory: "guides/interface" } }]
+            },
+            { 
+              label: "Networking",
+              collapsed: true,
+              items: [{ autogenerate: { directory: "guides/networking" } }]
+            },
             {
               label: "Beyond SplashKit",
+              collapsed: true,
               items: [
                 { label: "Overview", link: "guides/beyond-splashkit/" },
                 { label: "Using SDL2", items: [{autogenerate: { directory: "guides/beyond-splashkit/sdl2" } }]},

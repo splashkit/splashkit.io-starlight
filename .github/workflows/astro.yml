@@ -15,16 +15,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout your repository using git
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Install dependencies and build
         run: |
           npm install
       - name: Upload your site
-        uses: withastro/action@v3
-        env:
-          DOCSEARCH_API_ID: ${{ secrets.DOCSEARCH_API_ID }}
-          DOCSEARCH_API_SEARCH_KEY: ${{ secrets.DOCSEARCH_API_SEARCH_KEY }}
-          DOCSEARCH_INDEX_NAME: ${{ secrets.DOCSEARCH_INDEX_NAME }}
+        uses: withastro/action@v6
 
   deploy:
     needs: build
@@ -35,4 +31,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
