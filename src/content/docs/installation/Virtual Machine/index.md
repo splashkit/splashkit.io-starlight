@@ -21,7 +21,7 @@ The provided virtual machine is portable and will work with [VirtualBox](https:/
 
 - Download the [SplashKitVM.ova](https://cloudstor.aarnet.edu.au/plus/s/FoPe0AXgbw1Dib9) virtual machine archive file
 - Import this file into your local virtual machine host (eg VirtualBox or VMWare)
-- Start the virtual machine and login using **skuser** as the username and **splashkit.io** as the password.
+- Start the virtual machine and login using **skuser** as the username and **splashkit.programmers.guide** as the password.
 
 :::tip[This comes with everything you need installed including:]
 

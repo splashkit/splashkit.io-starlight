@@ -15,7 +15,7 @@ import embed from 'astro-embed/integration';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://splashkit.io/',
+  site: 'https://splashkit.programmers.guide/',
   markdown: {
     shikiConfig: {
       // https://github.com/shikijs/shiki/blob/main/docs/themes.md
