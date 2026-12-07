@@ -1,4 +1,5 @@
 [
+  "Interface",
   "animations",
   "audio",
   "beyond-splashkit",
@@ -6,7 +7,6 @@
   "color",
   "graphics",
   "input",
-  "interface",
   "json",
   "networking",
   "physics",

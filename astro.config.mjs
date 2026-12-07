@@ -1,59 +1,48 @@
-import { defineConfig } from "astro/config";
-import starlight from "@astrojs/starlight";
-// import solidJs from "@astrojs/solid-js";
-import react from "@astrojs/react";
-import starlightLinksValidator from 'starlight-links-validator';
-import sitemap from "@astrojs/sitemap";
+// @ts-check
+import { defineConfig } from 'astro/config';
+import starlight from '@astrojs/starlight';
+// Auto sidebar completion
+import starlightAutoSidebar from 'starlight-auto-sidebar';
+// katex support
+import { unified } from '@astrojs/markdown-remark';
 import remarkMath from 'remark-math';
-import rehypeMathjax from 'rehype-mathjax'
-import starlightBlog from 'starlight-blog'
-import starlightDocSearch from '@astrojs/starlight-docsearch';
-import remarkHeadingID from 'remark-heading-id';
-import { loadEnv } from "vite";
-
-const { DOCSEARCH_API_ID } = loadEnv(process.env.DOCSEARCH_API_ID, process.cwd(), "");
-const { DOCSEARCH_API_SEARCH_KEY } = loadEnv(process.env.DOCSEARCH_API_SEARCH_KEY, process.cwd(), "");
-const { DOCSEARCH_INDEX_NAME } = loadEnv(process.env.DOCSEARCH_INDEX_NAME, process.cwd(), "");
-
-if (!DOCSEARCH_API_ID || !DOCSEARCH_API_SEARCH_KEY || !DOCSEARCH_INDEX_NAME) {
-  console.error("Algolia DocSearch enviroment variables are invalid. Please check configuration!");
-  process.exit(1);
-}
+import rehypeKaTeX from 'rehype-katex';
+// Custom heading ids
+import remarkHeadingId from 'remark-heading-id';
+// Link validation support
+import starlightLinksValidator from 'starlight-links-validator';
+import embed from 'astro-embed/integration';
 
 // https://astro.build/config
 export default defineConfig({
   site: 'https://splashkit.io/',
+  markdown: {
+    shikiConfig: {
+      // https://github.com/shikijs/shiki/blob/main/docs/themes.md
+      theme: "kanagawa-wave",
+      langs: [],
+      wrap: true,
+    },
+    processor: unified({
+      remarkPlugins: [remarkMath, [remarkHeadingId, { defaults: true }]],
+      rehypePlugins: [rehypeKaTeX],
+    }),
+  },
   integrations: [
+    embed(),
     starlight({
       title: "SplashKit",
       description: 'SplashKit is a cross-platform game engine for C, C++ and Objective-C. It provides a simple API for 2D game development.',
-      plugins: [
-        starlightBlog({
-          title: 'Announcements',
-          recentPostCount: 5,
-          prevNextLinksOrder: 'chronological',
-        }),
-        starlightLinksValidator({
-          errorOnRelativeLinks: true,
-        }),
-        starlightDocSearch({
-          appId: DOCSEARCH_API_ID,
-          apiKey: DOCSEARCH_API_SEARCH_KEY,
-          indexName: DOCSEARCH_INDEX_NAME,
-        }),
-      ],
-      expressiveCode: {
-        // theme: ["github-dark", "github-light"],
-        // frames: {
-        //   showCopyToClipboardButton: true,
-        // },
-        styleOverrides: { borderRadius: '0.5rem' },
-        useDarkModeMediaQuery: true,
-      },
       customCss: [
         "/src/styles/custom.css",
         "/src/styles/background.css",
         "/src/styles/cards.css",
+      ],
+      plugins: [
+        starlightAutoSidebar(), 
+        starlightLinksValidator({
+          errorOnRelativeLinks: true,
+        }),
       ],
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/splashkit' },
@@ -66,54 +55,29 @@ export default defineConfig({
       sidebar: [
         {
           label: "Installation",
-          collapsed: false,
           items: [
-            { label: "Installation Overview", link: "installation/" },
-            {
-              label: "Windows",
-              collapsed: true,
-              items:
-                [
-                  { label: "MSYS2", autogenerate: { directory: "installation/Windows (MSYS2)" }, collapsed: false },
-                  { label: "WSL", autogenerate: { directory: "installation/Windows (WSL)" }, collapsed: false },
-                ]
-            },
-            { label: "MacOS", autogenerate: { directory: "installation/MacOS" }, collapsed: true },
-            { label: "Linux", autogenerate: { directory: "installation/Linux" }, collapsed: true },
-            { label: "Virtual Machine", autogenerate: { directory: "installation/Virtual Machine" }, collapsed: true },
+            { autogenerate: {directory: "installation"}},
           ],
         },
         {
           label: "Troubleshooting",
           collapsed: true,
           items: [
-            { label: "Troubleshooting Overview", link: "troubleshoot/" },
-            {
-              label: "Windows",
-              collapsed: true,
-              items:
-                [
-                  { label: "MSYS2", autogenerate: { directory: "troubleshoot/Windows (MSYS2)" }, collapsed: false },
-                  { label: "WSL", autogenerate: { directory: "troubleshoot/Windows (WSL)" }, collapsed: false },
-                ]
-            },
-            { label: "MacOS", autogenerate: { directory: "troubleshoot/MacOS" }, collapsed: true },
-            { label: "Linux", autogenerate: { directory: "troubleshoot/Linux" }, collapsed: true },
+            { autogenerate: { directory: "troubleshoot"} }
           ],
-          // autogenerate: { directory: "troubleshoot", collapsed: true },
         },
         {
           label: "API Documentation",
-          autogenerate: { directory: "api", collapsed: false },
+          items: [
+            { autogenerate: { directory: "api", collapsed: false } }
+          ]
         },
         {
           label: "Tutorials and Guides",
-          collapsed: false,
           items: [
             { label: "Overview", link: "guides/" },
             { 
               label: "Getting Started",
-              collapsed: false,
               items: [
                 { label: "Drawing with Procedures", link: "guides/graphics/drawing-using-procedures" },
                 { label: "Understanding Double Buffering", link: "guides/graphics/double-buffering" },
@@ -127,18 +91,17 @@ export default defineConfig({
                 { label: "SplashKit Colors", link: "guides/color/splashkit-colors" },
               ],
             },
-            { label: "Raspberry GPIO", autogenerate: { directory: "guides/raspberry-gpio" }, collapsed: true },
-            { label: "Physics", autogenerate: { directory: "guides/physics" }, collapsed: true },
-            { label: "Interface", autogenerate: { directory: "guides/interface" }, collapsed: true },
-            { label: "Networking", autogenerate: { directory: "guides/networking" }, collapsed: true },
+            { label: "Raspberry GPIO", items: [{autogenerate: { directory: "guides/raspberry-gpio" } }] },
+            { label: "Physics", items: [{ autogenerate: { directory: "guides/physics" } }] },
+            { label: "Interface", items: [{ autogenerate: { directory: "guides/interface" } }]},
+            { label: "Networking", items: [{ autogenerate: { directory: "guides/networking" } }] },
             {
               label: "Beyond SplashKit",
-              collapsed: true,
               items: [
                 { label: "Overview", link: "guides/beyond-splashkit/" },
-                { label: "Using SDL2", autogenerate: { directory: "guides/beyond-splashkit/sdl2" }, collapsed: false },
-                { label: "Cryptography", autogenerate: { directory: "guides/beyond-splashkit/cryptography" }, collapsed: true },
-                { label: "Utilities", autogenerate: { directory: "guides/beyond-splashkit/utilities" }, collapsed: true },
+                { label: "Using SDL2", items: [{autogenerate: { directory: "guides/beyond-splashkit/sdl2" } }]},
+                { label: "Cryptography", items: [{autogenerate: { directory: "guides/beyond-splashkit/cryptography" } }]},
+                { label: "Utilities", items: [{autogenerate: { directory: "guides/beyond-splashkit/utilities" } }]},
               ],
             },
           ],
@@ -146,19 +109,10 @@ export default defineConfig({
       ],
 
     }),
-
-    react(),
-    sitemap()
   ],
 
   server: {
     host: true,
     port: 4321
-  },
-
-  // Render mathematical equations using remark-math and rehype-mathjax
-  markdown: {
-    remarkPlugins: [remarkMath, remarkHeadingID],
-    rehypePlugins: [rehypeMathjax],
   },
 });

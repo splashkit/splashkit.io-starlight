@@ -649,7 +649,7 @@ for (const categoryKey in jsonData) {
       // Put {</>} symbol at the end of headers of overloaded functions with usage example or else just keep empty
       const formattedName = isOverloaded
         ? `\n#### [${functionName2}](#${formattedUniqueLink})${hasSymbol} \\{#${formattedUniqueLink}\\}`
-        : `\n### [${functionName2}](#${formattedLink})${hasSymbol}`;
+        : `\n### [${functionName2}](#${formattedLink})${hasSymbol} \\{#${formattedLink}\\}`;
 
       // Replace type names in the description with formatted versions
       let description = func.description || "";
@@ -881,7 +881,7 @@ for (const categoryKey in jsonData) {
         const formattedTypeName = formattedName || `\`${type.name}\``;
         let formattedLinkName = type.name.toLowerCase();
         formattedLinkName = formattedLinkName.replaceAll("_", "-");
-        mdxContent += `\n### [${formattedTypeName}](#${formattedLinkName})\n\n`;
+        mdxContent += `\n### [${formattedTypeName}](#${formattedLinkName}) \\{#${formattedLinkName}\\}\n\n`;
 
         let description = type.description || "";
         for (const typeName in typeMappings) {

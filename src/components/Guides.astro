@@ -12,6 +12,11 @@ interface Frontmatter {
   category?: string;
 }
 
+interface GlobEntry {
+  default: unknown;
+  frontmatter: Frontmatter;
+}
+
 // Define paths
 const jsonFilePath = path.resolve("./scripts/json-files/guides-groups.json");
 
@@ -34,8 +39,15 @@ const groupNames: GroupName[] = JSON.parse(
 );
 
 // Load and filter posts
-let posts = await Astro.glob<Frontmatter>("../content/docs/guides/*/*.mdx");
-posts = posts.filter((post) => !post.file.endsWith("index.mdx"));
+const posts = Object.entries(
+  import.meta.glob<GlobEntry>("../content/docs/guides/*/*.mdx", { eager: true }),
+).map(
+  ([file, post]) => ({
+    ...post,
+    file,
+    url: file.replace("../content/docs", "").replace(/\.mdx$/, ""),
+  }),
+).filter((post) => !post.file.endsWith("index.mdx"));
 
 // Function to check if URL contains the group name
 function urlContainsGroup(url: string, groupName: string): boolean {
